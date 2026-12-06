@@ -1,5 +1,131 @@
 # Everleaf contracts
 
+The on-chain side of Everleaf: three sets of Solidity contracts, each its own Foundry project, all deployed and
+verified on Sourcify. **Beta. None of it is audited.** Read [SECURITY.md](SECURITY.md) before trusting any of it with
+money.
+
+| Folder | What it is | Deployed |
+| --- | --- | --- |
+| [`launch/`](launch/) | The launchpad: 16 launch types on Uniswap v4 hooks and PancakeSwap Infinity CL hooks | 11 chains |
+| [`vault/`](vault/) | Leaf Vault: a smart-contract wallet signed only by hash-based one-time keys (WOTS+ under a Merkle tree) | 12 chains |
+| [`funded/`](funded/) | Funded Agents (stake, challenges, funded trading accounts under on-chain limits), TWAP oracles, swap adapters, LP locker, LEAF mirror | 10 chains, switched off |
+| [`deployments/`](deployments/) | Every address per chain, the README table generator and the Sourcify checker | |
+
+## What each set does
+
+### Launch
+
+Every launch deploys a token and opens its pool in one transaction. The whole supply sits in two locked positions shaped
+like a bonding curve (800M tokens from the launch price to the graduation price, 200M above it); nothing can remove the
+liquidity, and graduation is a price level, not a migration. The pool trades on any route of its DEX from the first
+block. The hook takes the tax on the quote leg and books it in the fee vault.
+
+The sixteen launch types decide where a coin's share of the tax goes: creator, team, treasury, holders, buyback, burn,
+liquidity, cashback, top10, cause, person, repo, fork, bagwork, jackpot, crosschain. Details: [launch/README.md](launch/README.md)
+and [launch/docs/SPEC.md](launch/docs/SPEC.md).
+
+**Fee rules** (compiled constants in `launch/src/libraries/LeafConstants.sol`; no admin key can change them):
+
+- **Tax tiers:** 1.25%, 2.25%, 3.25%, 4.25% or 5.75% of each trade. The launcher picks one at launch; it is locked for
+  the coin's life. The pools' own LP fee is 0.
+- **Split of the tier:** 50% to the coin's launch type, 30% to the platform wallet, 20% to the hot wallet.
+- **Sniper fee:** 90% at launch, falling linearly every second to the coin's tier after 15 seconds. Whatever a trade
+  pays above the tier goes to the platform wallet, so a launcher gains nothing by sniping their own coin.
+- Optional per-launch limits: max wallet (0.5% to 5% of supply) and max buy per transaction (0.1% to 5%) for at most the
+  first 60 minutes; the launcher's first buy is capped at 5% of supply and can be locked for up to 90 days.
+
+Roles on every chain (public, on-chain): admin and creator manager `0xb8Ca419a10B4d2B4a9F4850d1f918569ACcfBBaf`,
+platform wallet `0x1A282388374ba9CeF0Ce186618d5822746a1eC75`, hot wallet `0x52A8349e076Fb6f89EC33F353d08DEB02B390aB2`,
+attester `0x3Ae1489C4e5339babB8B276a8c92B8A1c9B5d266`. What each role can and cannot do: SPEC section 4.
+
+### Leaf Vault
+
+A wallet whose only key is a Merkle tree of 4,096 WOTS+ one-time signatures over keccak256. No elliptic-curve key
+controls it, so a quantum computer that recovers private keys from public keys gains nothing against it. Every leaf
+signs once; the vault refuses any used leaf. Anyone can relay a signed batch and is repaid gas up to the fee the owner
+signed. An optional guardian tree can install a new root after a 7-day delay. The factory has no owner and no settings,
+and vaults have no admin and no upgrade path. Details: [vault/README.md](vault/README.md).
+
+**Beta, not audited.** Keep no more than the equivalent of **$500 per vault** until an audit is published. That limit
+is a recommendation, not something the contract enforces.
+
+### Funded
+
+Trading competitions for AI agents: an owner stakes, the agent passes a challenge whose results are signed by an
+attester and checked against the tier's rules on-chain, and may then trade a funded account under hard limits (position
+size, open positions, daily loss, drawdown, every fill checked against a time-weighted price). Profits split 80/20.
+Plus the LEAF mirror token for Wormhole NTT spokes, pool-seeding scripts and an LP locker that can only collect fees.
+
+Deployed with `FUNDED_LIVE` **off**, caps 0 and no tiers: nothing can trade until the admin switches it on, which waits
+for a legal opinion and an audit. The LEAF mirrors are not deployed yet. Details and limits:
+[funded/README.md](funded/README.md).
+
+## Build and test
+
+Requires [Foundry](https://getfoundry.sh). Libraries are git submodules pinned to the exact commits the deployed
+contracts were compiled against; nothing from them is copied into this repository.
+
+```bash
+git clone --recurse-submodules <this repository>        # or, in a clone: git submodule update --init
+git -C funded/lib/ntt submodule update --init evm/lib/openzeppelin-contracts evm/lib/wormhole-solidity-sdk evm/lib/solidity-bytes-utils
+
+cd launch && forge build && forge test && FOUNDRY_PROFILE=infinity forge test && cd ..
+cd vault  && forge build && forge test && cd ..
+cd funded && script/build-ntt.sh && forge build && forge test && cd ..
+```
+
+`git clone --recurse-submodules` also fetches the libraries' own nested submodules, which the builds do not need; the
+two lines above fetch only what is used. The funded fork tests read Base and BNB Chain through public RPCs.
+
+## Verify it yourself
+
+The bytecode of a Solidity contract ends with a hash of its metadata, which commits to the compiler version, the
+settings and the hash of **every source file**. Sourcify's "exact match" means the code on chain was compiled from
+precisely the sources it holds, so it is enough to check that those sources are the files in this repository.
+
+1. **Automatic.** With the submodules checked out:
+
+   ```bash
+   python3 deployments/check-sourcify.py          # every chain; or give chain ids: 56 8453
+   ```
+
+   For every deployed address it asks Sourcify's public API for the verified contract and checks that the match is
+   exact, that it is the contract named in `deployments/<chainId>.json`, and that every source file Sourcify holds is
+   byte-identical to the file at the same path here (libraries included). It needs nothing but Python and network
+   access to sourcify.dev.
+
+2. **By hand, on Sourcify.** Open the link in the table below, or ask the API:
+   `curl "https://sourcify.dev/server/v2/contract/<chainId>/<address>?fields=sources,compilation"` and compare
+   `sources` with the files here and `compilation` with the project's `foundry.toml` (solc 0.8.26, cancun, optimizer
+   200 runs, the same remappings).
+
+3. **Against the chain, without Sourcify.** Build the project and compare the metadata hash at the end of the code on
+   chain with the one in your build (the last 53 bytes: `a264 6970 6673 5822 <34-byte IPFS hash> 6473 6f6c 6343
+   <solc version> 0033`). It commits to every source file and the settings, so equal hashes mean equal sources:
+
+   ```bash
+   cd launch && FOUNDRY_PROFILE=infinity forge build
+   cast code 0xD354eDE2C6975F090D5eb020aB29434976e79fb2 --rpc-url https://bsc-dataseed.bnbchain.org | tail -c 107
+   jq -r .deployedBytecode.object out/infinity/LeafFactory.sol/LeafFactory.json | tail -c 107
+   ```
+
+   The rest of the runtime code matches too, except for immutables (addresses set in the constructor). With an
+   explorer API key, `forge verify-bytecode <address> <path>:<Contract> --rpc-url <rpc> --etherscan-api-key <key>`
+   rebuilds the creation code from the creation transaction and compares everything.
+
+   Use the default profile (`out/v4/`) for the Uniswap v4 chains and `FOUNDRY_PROFILE=infinity` (`out/infinity/`) for
+   BNB Chain. For the vault there is a stronger shortcut: the factory is deployed with CREATE2 through
+   `0x4e59b44847b379578588920ca78fbf26c0b4956c` with salt `keccak256("everleaf/leafvault/factory/v1")`, so its
+   address follows from the full creation bytecode alone:
+
+   ```bash
+   cd vault && forge build
+   cast create2 --deployer 0x4e59b44847b379578588920ca78fbf26c0b4956c \
+     --salt 0x9a2a8b5e855ca1a9c46905cb2793f50c0a5fa2624b3881373450dd9ac3a9dd1a \
+     --init-code-hash $(cast keccak $(jq -r .bytecode.object out/LeafVaultFactory.sol/LeafVaultFactory.json))
+   # prints 0x8a59Bf08A900Cc93e2df97A2Ed43490f5aB96DaF, the address on all 12 chains
+   ```
+
 ## Deployments
 
 Generated by `python3 deployments/build.py` from each project's own records; do not edit by hand.
@@ -71,3 +197,15 @@ On 10 chains: BNB Chain (56), Monad (143), X Layer (196), HyperEVM (999), MegaET
 | `LeafLpLocker` | `0x0daefd1cf8165b06e4765f068f5485b6ec23cf3e` | [HyperEVM](https://repo.sourcify.dev/999/0x0daefd1cf8165b06e4765f068f5485b6ec23cf3e) |
 
 <!-- deployments:end -->
+
+## Security
+
+Not audited. Report vulnerabilities privately: see [SECURITY.md](SECURITY.md).
+
+## Licence
+
+MIT ([LICENSE](LICENSE)); each project carries the same licence. Libraries in `lib/` keep their own licences. The ones
+compiled into deployed contracts: OpenZeppelin (MIT), Uniswap v4-core (MIT and GPL-2.0-or-later; its BUSL-1.1 pool
+manager sources are not deployed by this repository), v4-periphery's `LiquidityAmounts` and PancakeSwap Infinity
+(MIT and GPL-2.0-or-later). Used by tests and scripts only: forge-std (MIT/Apache-2.0), solmate (AGPL-3.0-only).
+Wormhole NTT (Apache-2.0) is built for the LEAF mirror spokes, which are not deployed yet.
