@@ -1,0 +1,22 @@
+# Foundry build output
+out/
+out-*/
+cache/
+cache-*/
+broadcast/
+broadcast-*/
+
+# Secrets never belong here
+.env
+.env.*
+*.env
+*.key
+*.pem
+keystore*/
+
+# Local tooling
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+**/deployments/rehearsal/
