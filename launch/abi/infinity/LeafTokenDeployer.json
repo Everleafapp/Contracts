@@ -1,0 +1,311 @@
+[
+ {
+  "type": "constructor",
+  "inputs": [
+   {
+    "name": "factory_",
+    "type": "address",
+    "internalType": "address"
+   },
+   {
+    "name": "locker_",
+    "type": "address",
+    "internalType": "address"
+   },
+   {
+    "name": "hook_",
+    "type": "address",
+    "internalType": "address"
+   },
+   {
+    "name": "feeVault_",
+    "type": "address",
+    "internalType": "address"
+   },
+   {
+    "name": "poolManager_",
+    "type": "address",
+    "internalType": "address"
+   },
+   {
+    "name": "settlement_",
+    "type": "address",
+    "internalType": "address"
+   }
+  ],
+  "stateMutability": "nonpayable"
+ },
+ {
+  "type": "function",
+  "name": "deploy",
+  "inputs": [
+   {
+    "name": "baseSalt",
+    "type": "bytes32",
+    "internalType": "bytes32"
+   },
+   {
+    "name": "args",
+    "type": "tuple",
+    "internalType": "struct LeafToken.Args",
+    "components": [
+     {
+      "name": "name",
+      "type": "string",
+      "internalType": "string"
+     },
+     {
+      "name": "symbol",
+      "type": "string",
+      "internalType": "string"
+     },
+     {
+      "name": "logo",
+      "type": "string",
+      "internalType": "string"
+     },
+     {
+      "name": "description",
+      "type": "string",
+      "internalType": "string"
+     },
+     {
+      "name": "socials",
+      "type": "tuple",
+      "internalType": "struct LeafToken.Socials",
+      "components": [
+       {
+        "name": "twitter",
+        "type": "string",
+        "internalType": "string"
+       },
+       {
+        "name": "telegram",
+        "type": "string",
+        "internalType": "string"
+       },
+       {
+        "name": "discord",
+        "type": "string",
+        "internalType": "string"
+       },
+       {
+        "name": "website",
+        "type": "string",
+        "internalType": "string"
+       },
+       {
+        "name": "farcaster",
+        "type": "string",
+        "internalType": "string"
+       }
+      ]
+     },
+     {
+      "name": "deployer",
+      "type": "address",
+      "internalType": "address"
+     },
+     {
+      "name": "quote",
+      "type": "address",
+      "internalType": "address"
+     },
+     {
+      "name": "maxWalletBps",
+      "type": "uint16",
+      "internalType": "uint16"
+     },
+     {
+      "name": "limitsWindow",
+      "type": "uint32",
+      "internalType": "uint32"
+     },
+     {
+      "name": "firstBuyLock",
+      "type": "uint32",
+      "internalType": "uint32"
+     }
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "name": "token",
+    "type": "address",
+    "internalType": "address"
+   }
+  ],
+  "stateMutability": "nonpayable"
+ },
+ {
+  "type": "function",
+  "name": "factory",
+  "inputs": [],
+  "outputs": [
+   {
+    "name": "",
+    "type": "address",
+    "internalType": "address"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "type": "function",
+  "name": "implementation",
+  "inputs": [],
+  "outputs": [
+   {
+    "name": "",
+    "type": "address",
+    "internalType": "contract LeafToken"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "type": "function",
+  "name": "predict",
+  "inputs": [
+   {
+    "name": "baseSalt",
+    "type": "bytes32",
+    "internalType": "bytes32"
+   },
+   {
+    "name": "args",
+    "type": "tuple",
+    "internalType": "struct LeafToken.Args",
+    "components": [
+     {
+      "name": "name",
+      "type": "string",
+      "internalType": "string"
+     },
+     {
+      "name": "symbol",
+      "type": "string",
+      "internalType": "string"
+     },
+     {
+      "name": "logo",
+      "type": "string",
+      "internalType": "string"
+     },
+     {
+      "name": "description",
+      "type": "string",
+      "internalType": "string"
+     },
+     {
+      "name": "socials",
+      "type": "tuple",
+      "internalType": "struct LeafToken.Socials",
+      "components": [
+       {
+        "name": "twitter",
+        "type": "string",
+        "internalType": "string"
+       },
+       {
+        "name": "telegram",
+        "type": "string",
+        "internalType": "string"
+       },
+       {
+        "name": "discord",
+        "type": "string",
+        "internalType": "string"
+       },
+       {
+        "name": "website",
+        "type": "string",
+        "internalType": "string"
+       },
+       {
+        "name": "farcaster",
+        "type": "string",
+        "internalType": "string"
+       }
+      ]
+     },
+     {
+      "name": "deployer",
+      "type": "address",
+      "internalType": "address"
+     },
+     {
+      "name": "quote",
+      "type": "address",
+      "internalType": "address"
+     },
+     {
+      "name": "maxWalletBps",
+      "type": "uint16",
+      "internalType": "uint16"
+     },
+     {
+      "name": "limitsWindow",
+      "type": "uint32",
+      "internalType": "uint32"
+     },
+     {
+      "name": "firstBuyLock",
+      "type": "uint32",
+      "internalType": "uint32"
+     }
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "name": "token",
+    "type": "address",
+    "internalType": "address"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "type": "error",
+  "name": "Create2EmptyBytecode",
+  "inputs": []
+ },
+ {
+  "type": "error",
+  "name": "FailedDeployment",
+  "inputs": []
+ },
+ {
+  "type": "error",
+  "name": "InsufficientBalance",
+  "inputs": [
+   {
+    "name": "balance",
+    "type": "uint256",
+    "internalType": "uint256"
+   },
+   {
+    "name": "needed",
+    "type": "uint256",
+    "internalType": "uint256"
+   }
+  ]
+ },
+ {
+  "type": "error",
+  "name": "NotFactory",
+  "inputs": []
+ },
+ {
+  "type": "error",
+  "name": "QuoteAddressTooHigh",
+  "inputs": []
+ },
+ {
+  "type": "error",
+  "name": "ZeroAddress",
+  "inputs": []
+ }
+]
