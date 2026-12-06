@@ -1,0 +1,10 @@
+{
+  "block": 137692490,
+  "chainId": 56,
+  "create2Salt": "0x9a2a8b5e855ca1a9c46905cb2793f50c0a5fa2624b3881373450dd9ac3a9dd1a",
+  "factory": "0x8a59Bf08A900Cc93e2df97A2Ed43490f5aB96DaF",
+  "factoryCodeHash": "0x85566d6d5b8b348187302a9278570db92821e74dd815733ca3e2dfc87c270e26",
+  "implementation": "0x8B65aa7b631596c528a4B5f9eCeda4bd5Ba7E604",
+  "implementationCodeHash": "0x8392d572a1a4b0bf71da63b0a6ccf50a472aca4b1c2300c7976444a12a88de4a",
+  "verified": "sourcify exact_match (all), 2026-12-06"
+}
