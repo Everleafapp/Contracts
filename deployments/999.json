@@ -1,0 +1,124 @@
+{
+  "chainId": 999,
+  "chain": "HyperEVM",
+  "launch": {
+    "factory": {
+      "contract": "LeafFactory",
+      "address": "0xD354eDE2C6975F090D5eb020aB29434976e79fb2",
+      "source": "launch/src/LeafFactory.sol",
+      "sourcify": "https://repo.sourcify.dev/999/0xD354eDE2C6975F090D5eb020aB29434976e79fb2"
+    },
+    "router": {
+      "contract": "LeafRouter",
+      "address": "0x24351333a9CF6709Cc34Fb14C8095e24b41a1894",
+      "source": "launch/src/LeafRouter.sol",
+      "sourcify": "https://repo.sourcify.dev/999/0x24351333a9CF6709Cc34Fb14C8095e24b41a1894"
+    },
+    "feeVault": {
+      "contract": "LeafFeeVault",
+      "address": "0x6104225FB05Df814560DcAfF9F45d95238864Bcc",
+      "source": "launch/src/LeafFeeVault.sol",
+      "sourcify": "https://repo.sourcify.dev/999/0x6104225FB05Df814560DcAfF9F45d95238864Bcc"
+    },
+    "escrow": {
+      "contract": "LeafEscrow",
+      "address": "0x90D3E9912f7AE23f37d8E4C3D7b9333083038b9F",
+      "source": "launch/src/LeafEscrow.sol",
+      "sourcify": "https://repo.sourcify.dev/999/0x90D3E9912f7AE23f37d8E4C3D7b9333083038b9F"
+    },
+    "locker": {
+      "contract": "LeafLocker",
+      "address": "0x74b1703225901b8538c03F75201176159657D8FF",
+      "source": "launch/src/LeafLocker.sol",
+      "sourcify": "https://repo.sourcify.dev/999/0x74b1703225901b8538c03F75201176159657D8FF"
+    },
+    "hook": {
+      "contract": "LeafHook",
+      "address": "0xD6026B26e8e7A09c52AAc70d48388C7a1D8578EC",
+      "source": "launch/src/LeafHook.sol",
+      "sourcify": "https://repo.sourcify.dev/999/0xD6026B26e8e7A09c52AAc70d48388C7a1D8578EC"
+    },
+    "tokenDeployer": {
+      "contract": "LeafTokenDeployer",
+      "address": "0x17e92e9AfB389faA8Dd7eC601862D7825112bA61",
+      "source": "launch/src/LeafTokenDeployer.sol",
+      "sourcify": "https://repo.sourcify.dev/999/0x17e92e9AfB389faA8Dd7eC601862D7825112bA61"
+    },
+    "tokenImplementation": {
+      "contract": "LeafToken",
+      "address": "0x02F622e15a11a5B64FC65D04a4Cf78Ff7A292deC",
+      "source": "launch/src/LeafToken.sol",
+      "sourcify": "https://repo.sourcify.dev/999/0x02F622e15a11a5B64FC65D04a4Cf78Ff7A292deC"
+    }
+  },
+  "vault": {
+    "factory": {
+      "contract": "LeafVaultFactory",
+      "address": "0x8a59Bf08A900Cc93e2df97A2Ed43490f5aB96DaF",
+      "source": "vault/src/LeafVaultFactory.sol",
+      "sourcify": "https://repo.sourcify.dev/999/0x8a59Bf08A900Cc93e2df97A2Ed43490f5aB96DaF"
+    },
+    "implementation": {
+      "contract": "LeafVault",
+      "address": "0x8B65aa7b631596c528a4B5f9eCeda4bd5Ba7E604",
+      "source": "vault/src/LeafVault.sol",
+      "sourcify": "https://repo.sourcify.dev/999/0x8B65aa7b631596c528a4B5f9eCeda4bd5Ba7E604"
+    }
+  },
+  "funded": {
+    "fundedAccountFactory": {
+      "contract": "LeafFundedAccountFactory",
+      "address": "0xf5364f1e875fe4558d87424550513d458efcf217",
+      "source": "funded/src/funded/LeafFundedAccountFactory.sol",
+      "sourcify": "https://repo.sourcify.dev/999/0xf5364f1e875fe4558d87424550513d458efcf217"
+    },
+    "fundedAccountImplementation": {
+      "contract": "LeafFundedAccount",
+      "address": "0x2B3F7398F51712b5F5C6EFf4748f2A02e8C2e6eA",
+      "source": "funded/src/funded/LeafFundedAccount.sol",
+      "sourcify": "https://repo.sourcify.dev/999/0x2B3F7398F51712b5F5C6EFf4748f2A02e8C2e6eA"
+    },
+    "stakePool": {
+      "contract": "LeafStakePool",
+      "address": "0x50c890ed2fc990ad1479d33e1b0b59a20fbf8739",
+      "source": "funded/src/funded/LeafStakePool.sol",
+      "sourcify": "https://repo.sourcify.dev/999/0x50c890ed2fc990ad1479d33e1b0b59a20fbf8739"
+    },
+    "challengeRegistry": {
+      "contract": "LeafChallengeRegistry",
+      "address": "0x14b1df8a194ad742afaffdafea8022e5529d496e",
+      "source": "funded/src/funded/LeafChallengeRegistry.sol",
+      "sourcify": "https://repo.sourcify.dev/999/0x14b1df8a194ad742afaffdafea8022e5529d496e"
+    },
+    "stakeOracle": {
+      "contract": "LeafPoolTwapOracle",
+      "address": "0xa210ae5c47e8917e0e62747f4f70622768e135ee",
+      "source": "funded/src/oracle/LeafPoolTwapOracle.sol",
+      "sourcify": "https://repo.sourcify.dev/999/0xa210ae5c47e8917e0e62747f4f70622768e135ee"
+    },
+    "tradeOracle": {
+      "contract": "LeafPoolTwapOracle",
+      "address": "0x23288ce04dae9482a73c6dc9870009c0c37780af",
+      "source": "funded/src/oracle/LeafPoolTwapOracle.sol",
+      "sourcify": "https://repo.sourcify.dev/999/0x23288ce04dae9482a73c6dc9870009c0c37780af"
+    },
+    "spotReader": {
+      "contract": "LeafV4SpotReader",
+      "address": "0xe4b8cbb2a56b78c3daf65d7a25c077521acddf72",
+      "source": "funded/src/oracle/LeafSpotReaders.sol",
+      "sourcify": "https://repo.sourcify.dev/999/0xe4b8cbb2a56b78c3daf65d7a25c077521acddf72"
+    },
+    "swapAdapter": {
+      "contract": "LeafV4SwapAdapter",
+      "address": "0x3702ce97eb2a19142971342ec334a539725f6ebc",
+      "source": "funded/src/adapters/LeafV4SwapAdapter.sol",
+      "sourcify": "https://repo.sourcify.dev/999/0x3702ce97eb2a19142971342ec334a539725f6ebc"
+    },
+    "lpLocker": {
+      "contract": "LeafLpLocker",
+      "address": "0x0daefd1cf8165b06e4765f068f5485b6ec23cf3e",
+      "source": "funded/src/pools/LeafLpLocker.sol",
+      "sourcify": "https://repo.sourcify.dev/999/0x0daefd1cf8165b06e4765f068f5485b6ec23cf3e"
+    }
+  }
+}

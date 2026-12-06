@@ -1,0 +1,18 @@
+{
+  "chainId": 988,
+  "chain": "Stable",
+  "vault": {
+    "factory": {
+      "contract": "LeafVaultFactory",
+      "address": "0x8a59Bf08A900Cc93e2df97A2Ed43490f5aB96DaF",
+      "source": "vault/src/LeafVaultFactory.sol",
+      "sourcify": "https://repo.sourcify.dev/988/0x8a59Bf08A900Cc93e2df97A2Ed43490f5aB96DaF"
+    },
+    "implementation": {
+      "contract": "LeafVault",
+      "address": "0x8B65aa7b631596c528a4B5f9eCeda4bd5Ba7E604",
+      "source": "vault/src/LeafVault.sol",
+      "sourcify": "https://repo.sourcify.dev/988/0x8B65aa7b631596c528a4B5f9eCeda4bd5Ba7E604"
+    }
+  }
+}
