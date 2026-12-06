@@ -19,3 +19,9 @@
 [submodule "launch/lib/infinity-periphery"]
 	path = launch/lib/infinity-periphery
 	url = https://github.com/pancakeswap/infinity-periphery
+[submodule "vault/lib/forge-std"]
+	path = vault/lib/forge-std
+	url = https://github.com/foundry-rs/forge-std
+[submodule "vault/lib/openzeppelin-contracts"]
+	path = vault/lib/openzeppelin-contracts
+	url = https://github.com/OpenZeppelin/openzeppelin-contracts
