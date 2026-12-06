@@ -1,0 +1,14 @@
+{
+  "56": { "name": "BNB Chain", "short": "BNB", "dex": "PancakeSwap Infinity CL" },
+  "143": { "name": "Monad", "short": "Monad", "dex": "Uniswap v4" },
+  "196": { "name": "X Layer", "short": "X Layer", "dex": "Uniswap v4" },
+  "988": { "name": "Stable", "short": "Stable", "dex": "-" },
+  "999": { "name": "HyperEVM", "short": "HyperEVM", "dex": "Uniswap v4" },
+  "4326": { "name": "MegaETH", "short": "MegaETH", "dex": "Uniswap v4" },
+  "4663": { "name": "Robinhood Chain", "short": "Robinhood", "dex": "Uniswap v4" },
+  "5042": { "name": "Arc", "short": "Arc", "dex": "Uniswap v4" },
+  "8453": { "name": "Base", "short": "Base", "dex": "Uniswap v4" },
+  "42161": { "name": "Arbitrum One", "short": "Arbitrum", "dex": "Uniswap v4" },
+  "43114": { "name": "Avalanche C-Chain", "short": "Avalanche", "dex": "Uniswap v4" },
+  "99901": { "name": "Elysium", "short": "Elysium", "dex": "Uniswap v4" }
+}
