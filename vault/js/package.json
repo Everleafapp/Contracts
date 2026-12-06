@@ -1,0 +1,11 @@
+{
+  "name": "@everleaf/leaf-signer",
+  "version": "0.1.0",
+  "description": "Reference signer for the Leaf Vault: WOTS+ over keccak256 under a Merkle tree. No dependencies.",
+  "type": "module",
+  "main": "leaf.mjs",
+  "exports": { ".": "./leaf.mjs", "./keccak": "./keccak.mjs" },
+  "license": "MIT",
+  "scripts": { "test": "node --test test.mjs", "test:full": "FULL=1 node --test test.mjs" },
+  "engines": { "node": ">=18" }
+}
