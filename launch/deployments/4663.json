@@ -1,0 +1,33 @@
+{
+  "chainId": 4663,
+  "dex": "uniswap-v4",
+  "escrow": "0x90D3E9912f7AE23f37d8E4C3D7b9333083038b9F",
+  "factory": "0xD354eDE2C6975F090D5eb020aB29434976e79fb2",
+  "feeVault": "0x6104225FB05Df814560DcAfF9F45d95238864Bcc",
+  "hook": "0xd16685868daECB1e067f300C4F297d493E8778EC",
+  "locker": "0x74b1703225901b8538c03F75201176159657D8FF",
+  "router": "0x24351333a9CF6709Cc34Fb14C8095e24b41a1894",
+  "tokenDeployer": "0x17e92e9AfB389faA8Dd7eC601862D7825112bA61",
+  "tokenImplementation": "0x02F622e15a11a5B64FC65D04a4Cf78Ff7A292deC",
+  "chain": "robinhood",
+  "deployer": "0xb23cCa01E247CC1df4eefC59b9e9Ed272B3a8200",
+  "roles": {
+    "admin": "0xb8Ca419a10B4d2B4a9F4850d1f918569ACcfBBaf",
+    "creatorManager": "0xb8Ca419a10B4d2B4a9F4850d1f918569ACcfBBaf",
+    "platform": "0x1A282388374ba9CeF0Ce186618d5822746a1eC75",
+    "hotWallet": "0x52A8349e076Fb6f89EC33F353d08DEB02B390aB2",
+    "attester": "0x3Ae1489C4e5339babB8B276a8c92B8A1c9B5d266"
+  },
+  "startBlock": 131162808,
+  "deployTxs": [
+    "0xdc3cf68c5ae06739dbfc0097a8055a73d9cde35e14391436e169b60aada4349a",
+    "0x19ef4208be71b2cb7304003d5bc0ec07e170e24636db4954811a5a6126ab87bb",
+    "0x192b09f096afd6031dc29a3b49109873172184d7c1e8ea0370210a8511e29661",
+    "0x706ae3d64166195c9ebaa6f5e540e322dfbea35a4c674a6e5d14b351dbd11ffa",
+    "0xb480aabfd8e0bd236ce0a2e1532f5c552f781e8218673a15775e09580a7fc6c7",
+    "0x2ca47ea44e4948e68a22a666cc772f16f99a8e799d16721a7a41844d995b7997"
+  ],
+  "gasUsed": 20494040,
+  "deployedAt": "2026-12-06",
+  "verified": "sourcify exact_match (all), 2026-12-06"
+}
