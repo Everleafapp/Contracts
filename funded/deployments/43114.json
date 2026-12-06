@@ -1,0 +1,49 @@
+{
+  "chain": "avalanche",
+  "chainId": 43114,
+  "dex": "uniswap-v4",
+  "deployer": "0xa6F1ae56A8A1e95963c9c0BC91f0Fa5a85dB3884",
+  "contracts": {
+    "stakePool": "0x9c5f2c43f5ecb4e646987af74e77d1aa0525ad61",
+    "challengeRegistry": "0x50c890ed2fc990ad1479d33e1b0b59a20fbf8739",
+    "fundedAccountFactory": "0x23288ce04dae9482a73c6dc9870009c0c37780af",
+    "spotReader": "0xf5364f1e875fe4558d87424550513d458efcf217",
+    "swapAdapter": "0xe4b8cbb2a56b78c3daf65d7a25c077521acddf72",
+    "lpLocker": "0x3702ce97eb2a19142971342ec334a539725f6ebc",
+    "stakeOracle": "0x14b1df8a194ad742afaffdafea8022e5529d496e",
+    "tradeOracle": "0xa210ae5c47e8917e0e62747f4f70622768e135ee",
+    "fundedAccountImplementation": "0x7a4bea09D68cB72c24f35a411649D8c037655133"
+  },
+  "params": {
+    "admin (pending owner = deployer)": "0xa6F1ae56A8A1e95963c9c0BC91f0Fa5a85dB3884",
+    "treasury": "0x1A282388374ba9CeF0Ce186618d5822746a1eC75",
+    "attester": "0x3Ae1489C4e5339babB8B276a8c92B8A1c9B5d266",
+    "base": "0xB31f66AA3C1e785363F0875A1B74E27b85FD66c7",
+    "stakeTokenStandIn": "0xB31f66AA3C1e785363F0875A1B74E27b85FD66c7",
+    "feeToken": "0x0000000000000000000000000000000000000000",
+    "wrappedNative": "0xB31f66AA3C1e785363F0875A1B74E27b85FD66c7",
+    "poolManager": "0x06380C0e0912312B5150364B9DC4542BA0DbBc85"
+  },
+  "state": "FUNDED_LIVE off, caps 0, no tiers; ownership transferred to the deployer itself (two-step, pending)",
+  "startBlock": 102349618,
+  "txs": [
+    "0x02c768424ced5df8f8d85715ff18ff74a418685babcf97fb4198ad93f588ed61",
+    "0xf0a5a0f531bad586f88cf38cd15e63a8313f582536e6cedf135b42d3135ed684",
+    "0x9c14be2e59d7e91e3acf2809f72f94d427a8dbc45cb402bab3c9f1260505a65d",
+    "0x5e0ada905797e8751766962f341d32b685c4b58f9381172da135201665d7343a",
+    "0x64fb5539d334de7a8523e7fe25e276ab69d959431d817d8351f66c363159d862",
+    "0x186438476ff66356f249e8d873d1e67ce841d796b7367cbcf32959083abe5888",
+    "0x32e3ae44b257ab00d7ce452477d7cf30ce9159fd6fb61dce28749faf2d1206f9",
+    "0x0b2c6d1a77e0f484bb3b063dc3c42f66e85e5bf102231775b915c9b87074ed98",
+    "0x179e15e6d8031317743f849bd669b4918343a05603d29d61e31666104f2bec38",
+    "0x277a2df90471809c6e52862934666d444dded82cc5aece46cd4bd7290af0aa80",
+    "0x7e5567aef963632b4ea3d817b1d48f543fcd9914e43987a435803df7c869c197",
+    "0xcd151d60d1d4ea8fefe16ef5989d8f2402abab706bf5d2bbe552c54af8863365",
+    "0xacd5bb08aa7a631491821b7411a3b97ad980d512d49a4f3ed21e772a599e711f",
+    "0x01432795952a14f95e36b067f0f6ba20dae18bbfc3e34035f185f2b0eccece21",
+    "0xea438fd1266ed3cf44d29678af99823022e80052cb93520444a2c431c255fb22",
+    "0x6b903b0114371ab92ef57671cfb407e3155b058b1b1f6554d961162c355be2ad"
+  ],
+  "gasUsed": 13374723,
+  "verified": "sourcify exact_match (all), 2026-12-06"
+}
